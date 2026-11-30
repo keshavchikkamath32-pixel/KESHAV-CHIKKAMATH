@@ -2870,3 +2870,17 @@ body.portfolio-inner-body .creativity-page .reel-video {
 @media (prefers-reduced-motion: reduce) {
   body.portfolio-inner-body .creativity-page .reel-embed-card { transition: none; }
 }
+
+
+/* Quietly spotlight the final phrase in the reel-room introduction. */
+body.portfolio-inner-body .creativity-page .reel-intro-highlight {
+  display: inline;
+  color: #fff0e9;
+  font-weight: 800;
+  text-shadow: 0 0 7px rgba(231,91,77,.48), 0 0 16px rgba(201,44,44,.28);
+  background: linear-gradient(90deg, rgba(201,44,44,.18), rgba(201,44,44,.07));
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
