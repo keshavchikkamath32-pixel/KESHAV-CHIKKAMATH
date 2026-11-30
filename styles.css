@@ -3356,3 +3356,9 @@ body.portfolio-inner-body .inner-page .timeline-date {
 }
 
 
+
+
+/* Background timeline: keep headings legible on cream scrapbook cards. */
+body.portfolio-inner-body .inner-page .timeline-paper:not(.paper-red):not(.paper-dark) h2 {
+  color: #242220;
+}
