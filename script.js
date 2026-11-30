@@ -100,6 +100,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
   const panel = document.querySelector("#project-window");
+  const makerFolder = document.querySelector("[data-special-folder]");
+  if (makerFolder && panel) makerFolder.addEventListener("click", () => {
+    clickSound();
+    panel.innerHTML = `<button class="close-project" aria-label="Close folder">×</button><span class="eyebrow">NOT_A_TEMPLATE / ONE FILE INSIDE</span><h3>A little note from the maker.</h3><button class="maker-note-file" type="button">📄 &nbsp; read_me_if_curious.txt</button><span class="project-footnote">PERSONAL FILE / OPEN TO READ</span>`;
+    panel.classList.add("project-open");
+    panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
+    panel.querySelector(".maker-note-file").addEventListener("click", () => {
+      clickSound();
+      panel.innerHTML = `<button class="close-project" aria-label="Close note">×</button><span class="eyebrow">read_me_if_curious.txt</span><h3>Nope, this wasn't downloaded from a template.</h3><p>This entire website was imagined, designed and built by me. Every page, every detail, every little experiment.</p><p><strong>Guilty as charged. :)</strong></p><span class="project-footnote">END OF FILE / THANKS FOR LOOKING</span>`;
+      panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
+    });
+  });
   document.querySelectorAll("[data-project]").forEach(button => button.addEventListener("click", () => {
     clickSound();
     const p = projects[button.dataset.project];
