@@ -103,12 +103,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const makerFolder = document.querySelector("[data-special-folder]");
   if (makerFolder && panel) makerFolder.addEventListener("click", () => {
     clickSound();
-    panel.innerHTML = `<button class="close-project" aria-label="Close folder">×</button><span class="eyebrow">NOT_A_TEMPLATE / ONE FILE INSIDE</span><h3>A little note from the maker.</h3><button class="maker-note-file" type="button">📄 &nbsp; read_me_if_curious.txt</button><span class="project-footnote">PERSONAL FILE / OPEN TO READ</span>`;
+    panel.innerHTML = `<button class="close-project" aria-label="Close folder">×</button><span class="eyebrow">NOT_A_TEMPLATE / ONE DOCUMENT INSIDE</span><h3>Filed under: making things myself.</h3><button class="maker-note-file" type="button"><span class="maker-file-icon">PDF</span><span class="maker-file-name">THE_MAKERS_NOTE.pdf<small>PDF document · 1 page</small></span><span class="maker-file-arrow">↗</span></button><span class="project-footnote">PERSONAL DOCUMENT / DOUBLE-CLICK NOT REQUIRED</span>`;
     panel.classList.add("project-open");
     panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
     panel.querySelector(".maker-note-file").addEventListener("click", () => {
       clickSound();
-      panel.innerHTML = `<button class="close-project" aria-label="Close note">×</button><span class="eyebrow">read_me_if_curious.txt</span><h3>Nope, this wasn't downloaded from a template.</h3><p>This entire website was imagined, designed and built by me. Every page, every detail, every little experiment.</p><p><strong>Guilty as charged. :)</strong></p><span class="project-footnote">END OF FILE / THANKS FOR LOOKING</span>`;
+      panel.innerHTML = `<button class="close-project" aria-label="Close note">×</button><article class="maker-document"><div class="maker-document-top"><span>PERSONAL NOTE</span><span>01 / 01</span></div><div class="maker-document-rule"></div><p class="maker-document-kicker">A NOTE FROM THE MAKER</p><h3>Nope, this wasn't downloaded from a template.</h3><p>This entire website was imagined, designed and built by me. Every page, every detail, every little experiment.</p><p class="maker-document-signoff"><strong>Guilty as charged. :)</strong></p><div class="maker-document-footer">CONCEIVED · DESIGNED · BUILT BY ME</div></article>`;
       panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
     });
   });
