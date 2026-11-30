@@ -2884,3 +2884,198 @@ body.portfolio-inner-body .creativity-page .reel-intro-highlight {
   padding: 2px 5px;
   border-radius: 3px;
 }
+
+
+/* Full vintage cinema ticket treatment, inspired by the supplied references. */
+body.portfolio-inner-body .creativity-page .reel-intro-highlight {
+  display: inline;
+  padding: 3px 7px;
+  color: #fff4eb;
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(178,35,57,.36), rgba(178,35,57,.16));
+  border: 1px solid rgba(236,133,137,.28);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(238,108,112,.58), 0 0 17px rgba(201,44,44,.32);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+body.portfolio-inner-body .creativity-page .reel-intro-highlight strong {
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(255,180,164,.8), 0 0 18px rgba(201,44,44,.55);
+}
+
+/* Cream-and-crimson cinema admission ticket with a printed stub and barcode. */
+body.portfolio-inner-body .creativity-page .movie-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) 116px;
+  align-items: stretch;
+  gap: 14px;
+  width: min(100%, 620px);
+  min-height: 220px;
+  margin: 38px auto 0;
+  padding: 19px 22px;
+  overflow: hidden;
+  color: #29221f;
+  background:
+    radial-gradient(circle at 0 0, #8f1830 0 17px, transparent 18px),
+    radial-gradient(circle at 100% 0, #8f1830 0 17px, transparent 18px),
+    radial-gradient(circle at 0 100%, #8f1830 0 17px, transparent 18px),
+    radial-gradient(circle at 100% 100%, #8f1830 0 17px, transparent 18px),
+    linear-gradient(#b32443,#b32443);
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: 0 7px 0 #65152a, 0 18px 32px rgba(0,0,0,.34);
+  text-decoration: none;
+  text-align: center;
+  transition: transform .24s ease, filter .24s ease, box-shadow .24s ease;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 0;
+  border: 2px solid #e7d8bd;
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 3px rgba(92,55,48,.18);
+  pointer-events: none;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  z-index: 0;
+  background: #eadcc4;
+  border: 1px solid rgba(67,49,42,.35);
+  border-radius: 12px;
+  pointer-events: none;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket > span {
+  position: relative;
+  z-index: 1;
+}
+body.portfolio-inner-body .creativity-page .ticket-side-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f2937;
+  font: 800 9px/1 var(--mono);
+  letter-spacing: .12em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-right: 1px dashed rgba(75,52,45,.5);
+}
+body.portfolio-inner-body .creativity-page .ticket-main {
+  display: grid;
+  grid-template-columns: 70px minmax(0,1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 3px 12px;
+  min-width: 0;
+  padding: 7px 0;
+}
+body.portfolio-inner-body .creativity-page .ticket-icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-size: 47px;
+  line-height: 1;
+  filter: grayscale(1) contrast(.85);
+}
+body.portfolio-inner-body .creativity-page .ticket-title {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: #a51e3c;
+  font: 900 clamp(25px,4vw,38px)/.91 var(--display);
+  letter-spacing: -.045em;
+  text-align: left;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+body.portfolio-inner-body .creativity-page .ticket-stars {
+  grid-column: 1 / 3;
+  color: #6e6251;
+  font-size: 12px;
+  letter-spacing: .2em;
+}
+body.portfolio-inner-body .creativity-page .ticket-details {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: .8fr .8fr 1.4fr;
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(74,56,47,.45);
+  color: #5d5146;
+  font: 800 8px/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-align: left;
+}
+body.portfolio-inner-body .creativity-page .ticket-details span + span {
+  padding-left: 8px;
+  border-left: 1px dotted rgba(74,56,47,.5);
+}
+body.portfolio-inner-body .creativity-page .ticket-details b {
+  display: block;
+  color: #342a27;
+  font-size: 10px;
+}
+body.portfolio-inner-body .creativity-page .ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 2px dashed rgba(75,52,45,.58);
+}
+body.portfolio-inner-body .creativity-page .ticket-barcode {
+  display: block;
+  width: 74px;
+  height: 82px;
+  background: repeating-linear-gradient(90deg,
+    #302a27 0 2px, transparent 2px 4px,
+    #302a27 4px 5px, transparent 5px 8px,
+    #302a27 8px 12px, transparent 12px 14px,
+    #302a27 14px 15px, transparent 15px 18px);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+body.portfolio-inner-body .creativity-page .ticket-serial {
+  color: #65564c;
+  font: 800 8px var(--mono);
+  letter-spacing: .13em;
+}
+body.portfolio-inner-body .creativity-page .ticket-cta {
+  color: #a51e3c;
+  font: 900 9px/1.35 var(--mono);
+  letter-spacing: .015em;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket:hover,
+body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 0 #65152a, 0 23px 38px rgba(0,0,0,.38);
+  outline: none;
+}
+@media (max-width: 560px) {
+  body.portfolio-inner-body .creativity-page .movie-ticket {
+    grid-template-columns: 22px minmax(0,1fr) 78px;
+    gap: 7px;
+    min-height: 180px;
+    padding: 15px 12px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-main {
+    grid-template-columns: 43px minmax(0,1fr);
+    gap: 3px 6px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-icon { font-size: 32px; }
+  body.portfolio-inner-body .creativity-page .ticket-title { font-size: 22px; }
+  body.portfolio-inner-body .creativity-page .ticket-barcode { width: 48px; height: 66px; }
+  body.portfolio-inner-body .creativity-page .ticket-cta { font-size: 7px; }
+  body.portfolio-inner-body .creativity-page .ticket-details { font-size: 6px; }
+  body.portfolio-inner-body .creativity-page .ticket-details b { font-size: 8px; }
+}
