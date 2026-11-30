@@ -114,8 +114,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelectorAll("[data-project]").forEach(button => button.addEventListener("click", () => {
     clickSound();
+    if (!panel) return;
+    if (button.dataset.project === "not-template") {
+      panel.innerHTML = `<button class="close-project" aria-label="Close project">×</button><span class="eyebrow">NOT_A_TEMPLATE / DESKTOP FILES</span><h3>A folder with a little secret.</h3><button class="folder credits-file" type="button"><span class="folder-icon" aria-hidden="true">📄</span><b>read_me_if_curious.txt</b><small>1 tiny revelation</small></button><span class="project-footnote">OPEN THE FILE TO FIND OUT</span>`;
+      panel.classList.add("project-open");
+      panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
+      panel.querySelector(".credits-file").addEventListener("click", () => {
+        panel.innerHTML = `<button class="close-project" aria-label="Close project">×</button><span class="eyebrow">read_me_if_curious.txt</span><h3>Nope, this wasn't downloaded from a template.</h3><p>This entire website was imagined, designed and built by me. Every page, every detail, every little experiment.</p><p><strong>Guilty as charged. :)</strong></p><span class="project-footnote">END OF FILE / NOTHING ELSE TO SEE HERE</span>`;
+        panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
+      });
+      return;
+    }
     const p = projects[button.dataset.project];
-    if (!p || !panel) return;
+    if (!p) return;
     const credentials = p.credentials ? `<div class="credential-panel"><span class="eyebrow">SUPPORTING DOCUMENTS</span><p>Explore the Green Peddle internship certificate and recommendation letter.</p><div class="credential-actions"><a href="https://drive.google.com/drive/folders/1PcYuWG6kMgSG5OdiAA1MBWjjp_q0c2lT?usp=sharing" target="_blank" rel="noopener noreferrer">View certificate & recommendation letter ↗</a></div></div>` : "";
     const metrics = button.dataset.project === "classroom" ? `<div class="reach-stats"><div><b>100K+</b><small>ONE REEL</small></div><div><b>20K–30K</b><small>OTHER REELS</small></div><div><b>Beyond</b><small>FOLLOWER COUNT</small></div></div>` : "";
     panel.innerHTML = `<button class="close-project" aria-label="Close project">×</button><span class="eyebrow">${p.label}</span><h3>${p.title}</h3><p>${p.body}</p>${metrics}${credentials}<span class="project-footnote">CASE FILE / SELECTED WORK</span>`;
