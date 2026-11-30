@@ -111,6 +111,27 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.querySelector(".close-project").addEventListener("click", () => panel.classList.remove("project-open"));
   }));
 
+
+  // Original MP4 reels: hover to play on desktop, pause when pointer leaves.
+  // Touch devices retain native controls so each reel can be played by tapping.
+  const reelVideos = document.querySelectorAll(".creativity-page .reel-video");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  reelVideos.forEach(video => {
+    if (finePointer) {
+      video.controls = false;
+      const playOnHover = () => {
+        video.muted = true;
+        const attempt = video.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+      };
+      const pauseOnLeave = () => video.pause();
+      video.closest(".reel-embed-card")?.addEventListener("pointerenter", playOnHover);
+      video.closest(".reel-embed-card")?.addEventListener("pointerleave", pauseOnLeave);
+    } else {
+      video.controls = true;
+    }
+  });
+
   // Gentle reveal on scroll.
   const revealEls = document.querySelectorAll(".door-card,.timeline-item,.evidence-card,.reel-tile,.intro-strip");
   if ("IntersectionObserver" in window) {
