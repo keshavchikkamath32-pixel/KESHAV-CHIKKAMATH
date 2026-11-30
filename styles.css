@@ -3329,3 +3329,31 @@ body.portfolio-inner-body .journey-hero h1 em {
   display: inline-block;
   white-space: nowrap;
 }
+
+
+/* Background timeline chapter labels: make the chapter markers easy to spot. */
+body.portfolio-inner-body .inner-page .timeline-date {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 13px;
+  margin: 0 0 14px -2px;
+  color: #8f211f;
+  background: #fff7e9;
+  border: 1px solid rgba(143,33,31,.48);
+  box-shadow: 3px 3px 0 rgba(201,44,44,.22);
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.35;
+}
+body.portfolio-inner-body .inner-page .timeline-paper h2 strong {
+  font-weight: 800;
+}
+@media (max-width: 520px) {
+  body.portfolio-inner-body .inner-page .timeline-date {
+    font-size: 9px;
+    padding: 8px 10px;
+    letter-spacing: .09em;
+  }
+}
