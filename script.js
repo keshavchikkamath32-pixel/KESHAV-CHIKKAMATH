@@ -180,6 +180,17 @@ document.addEventListener("DOMContentLoaded", () => {
     preview.setAttribute("controls", "");
     preview.tabIndex = 0;
 
+    // A deliberate play interaction always restores audio, even if the
+    // pointer previously triggered a muted hover preview.
+    const enableAudioForUserPlayback = () => {
+      preview.muted = false;
+      preview.defaultMuted = false;
+    };
+    preview.addEventListener("pointerdown", enableAudioForUserPlayback, true);
+    preview.addEventListener("keydown", event => {
+      if (event.key === " " || event.key === "Enter") enableAudioForUserPlayback();
+    }, true);
+
     if (expand) {
       expand.addEventListener("click", event => {
         event.preventDefault();
