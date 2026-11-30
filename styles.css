@@ -3362,3 +3362,36 @@ body.portfolio-inner-body .inner-page .timeline-date {
 body.portfolio-inner-body .inner-page .timeline-paper:not(.paper-red):not(.paper-dark) h2 {
   color: #242220;
 }
+
+
+/* Centered floating scroll invitations on Work and Creativity. */
+body.portfolio-inner-body .work-page .page-scroll-cue,
+body.portfolio-inner-body .creativity-page .page-scroll-cue {
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  animation: invitation-float 2.4s ease-in-out infinite;
+}
+body.portfolio-inner-body .work-page .page-scroll-cue:hover,
+body.portfolio-inner-body .creativity-page .page-scroll-cue:hover,
+body.portfolio-inner-body .work-page .page-scroll-cue:focus-visible,
+body.portfolio-inner-body .creativity-page .page-scroll-cue:focus-visible {
+  transform: translate(-50%, -4px);
+}
+@keyframes invitation-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@media (max-width: 700px) {
+  body.portfolio-inner-body .work-page .page-scroll-cue,
+  body.portfolio-inner-body .creativity-page .page-scroll-cue {
+    left: 50%;
+    bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.portfolio-inner-body .work-page .page-scroll-cue,
+  body.portfolio-inner-body .creativity-page .page-scroll-cue {
+    animation: none;
+  }
+}
