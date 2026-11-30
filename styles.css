@@ -3079,3 +3079,23 @@ body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
   body.portfolio-inner-body .creativity-page .ticket-details { font-size: 6px; }
   body.portfolio-inner-body .creativity-page .ticket-details b { font-size: 8px; }
 }
+
+
+/* Make the trailer message the unmistakable headline on the ticket. */
+body.portfolio-inner-body .creativity-page .ticket-title {
+  font-size: clamp(19px, 2.8vw, 30px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+body.portfolio-inner-body .creativity-page .ticket-cta {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+@media (max-width: 560px) {
+  body.portfolio-inner-body .creativity-page .ticket-title { font-size: 19px; }
+  body.portfolio-inner-body .creativity-page .ticket-cta { font-size: 7px; }
+}
