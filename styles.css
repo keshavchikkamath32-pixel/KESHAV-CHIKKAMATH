@@ -3256,3 +3256,107 @@ body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body.portfolio-inner-body .creativity-page .movie-ticket { transition: none; }
 }
+
+
+/* Return to the original dark vintage cinema-ticket treatment; retain only the two requested lines. */
+body.portfolio-inner-body .creativity-page .movie-ticket {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 620px);
+  min-height: 224px;
+  margin: 38px auto 0;
+  padding: 30px 34px;
+  overflow: hidden;
+  color: #fffaf1;
+  text-align: center;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,250,241,.12), transparent 44%),
+    linear-gradient(145deg, #393431 0%, #201e1c 58%, #141312 100%);
+  border: 1px solid rgba(255,250,241,.42);
+  border-radius: 0;
+  clip-path: polygon(0 0,100% 0,100% 42%,97% 50%,100% 58%,100% 100%,0 100%,0 58%,3% 50%,0 42%);
+  box-shadow: 0 5px 0 #090909, 0 13px 25px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 5px rgba(0,0,0,.45);
+  transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 10px;
+  border: 1px dashed rgba(255,250,241,.32);
+  pointer-events: none;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 18px;
+  bottom: 18px;
+  right: 88px;
+  border-left: 1px dashed rgba(255,250,241,.42);
+  pointer-events: none;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket .ticket-stub-decoration {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 76px;
+  background: linear-gradient(145deg, rgba(201,44,44,.32), rgba(142,30,30,.22)), repeating-linear-gradient(0deg, transparent 0 8px, rgba(255,250,241,.045) 8px 9px);
+  border-left: 1px solid rgba(255,250,241,.12);
+  pointer-events: none;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket .ticket-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 48px 10px 10px;
+  text-align: center;
+}
+body.portfolio-inner-body .creativity-page .movie-ticket .ticket-title {
+  display: block;
+  width: 100%;
+  color: #fffaf1;
+  font: 900 clamp(22px, 3vw, 31px)/1.12 var(--display);
+  letter-spacing: -.035em;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255,255,255,.14), 0 3px 10px rgba(0,0,0,.35);
+}
+body.portfolio-inner-body .creativity-page .movie-ticket .ticket-cta {
+  display: block;
+  color: #f07870;
+  font: 900 clamp(12px, 1.35vw, 15px)/1.25 var(--mono);
+  letter-spacing: .035em;
+  text-align: center;
+  text-shadow: 0 2px 5px rgba(0,0,0,.3);
+}
+body.portfolio-inner-body .creativity-page .movie-ticket:hover,
+body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
+  color: #fffaf1;
+  filter: brightness(1.12);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 0 #090909, 0 19px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 5px rgba(0,0,0,.45);
+  outline: none;
+}
+@media (max-width: 560px) {
+  body.portfolio-inner-body .creativity-page .movie-ticket { min-height: 174px; padding: 22px 20px; }
+  body.portfolio-inner-body .creativity-page .movie-ticket::after { right: 66px; }
+  body.portfolio-inner-body .creativity-page .movie-ticket .ticket-stub-decoration { width: 56px; }
+  body.portfolio-inner-body .creativity-page .movie-ticket .ticket-main { padding-right: 36px; }
+  body.portfolio-inner-body .creativity-page .movie-ticket .ticket-title { font-size: 22px; }
+  body.portfolio-inner-body .creativity-page .movie-ticket .ticket-cta { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.portfolio-inner-body .creativity-page .movie-ticket { transition: none; }
+}
