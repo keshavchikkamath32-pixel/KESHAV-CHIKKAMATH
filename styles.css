@@ -2636,3 +2636,160 @@ body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
     font-size: 8px;
   }
 }
+
+
+/* Native MP4 reel cards: true black stage, contained video, and a restrained pop-out. */
+body.portfolio-inner-body .creativity-page .reel-embed-grid {
+  align-items: start;
+  gap: 18px;
+}
+body.portfolio-inner-body .creativity-page .reel-embed-card {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 12px;
+  gap: 12px;
+  overflow: hidden;
+  color: #fffaf1;
+  background: #000;
+  border: 1px solid rgba(255,250,241,.18);
+  border-radius: 13px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  opacity: 1;
+  transform: none;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+body.portfolio-inner-body .creativity-page .reel-embed-card::before {
+  content: none;
+}
+body.portfolio-inner-body .creativity-page .reel-embed-card .reel-tag {
+  position: static;
+  display: block;
+  padding: 3px 2px 1px;
+  color: #fffaf1;
+  font: 600 11px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body.portfolio-inner-body .creativity-page .reel-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 620px;
+  object-fit: contain;
+  background: #000;
+  border: 0;
+  border-radius: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.portfolio-inner-body .creativity-page .reel-embed-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,250,241,.42);
+    box-shadow: 0 22px 42px rgba(0,0,0,.38), 0 0 0 1px rgba(201,44,44,.35);
+  }
+  body.portfolio-inner-body .creativity-page .reel-video {
+    pointer-events: none;
+  }
+}
+@media (max-width: 800px) {
+  body.portfolio-inner-body .creativity-page .reel-embed-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.portfolio-inner-body .creativity-page .reel-video {
+    max-height: 720px;
+    pointer-events: auto;
+  }
+}
+
+/* Vintage cinema admission ticket: repeated sawtooth cuts on both short edges. */
+body.portfolio-inner-body .creativity-page .movie-ticket {
+  width: min(100%, 620px);
+  min-height: 218px;
+  grid-template-columns: 68px minmax(0,1fr) 190px;
+  gap: 20px;
+  padding: 30px 36px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,250,241,.12), transparent 48%),
+    linear-gradient(145deg, #3a302b 0%, #211d1a 54%, #11100f 100%);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,100% 0,100% 10%,97% 13%,100% 16%,97% 19%,100% 22%,97% 25%,100% 28%,97% 31%,100% 34%,
+    100% 66%,97% 69%,100% 72%,97% 75%,100% 78%,97% 81%,100% 84%,100% 100%,
+    0 100%,0 84%,3% 81%,0 78%,3% 75%,0 72%,3% 69%,0 66%,0 34%,3% 31%,0 28%,3% 25%,0 22%,3% 19%,0 16%,3% 13%,0 10%
+  );
+  box-shadow: 0 6px 0 #080808, 0 17px 32px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.16);
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::before {
+  inset: 12px 15px;
+  border: 1px dashed rgba(255,250,241,.34);
+}
+body.portfolio-inner-body .creativity-page .movie-ticket::after {
+  left: 105px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2px dashed rgba(255,250,241,.34);
+}
+body.portfolio-inner-body .creativity-page .ticket-admit {
+  min-width: 58px;
+  min-height: 62px;
+  font-size: 10px;
+  letter-spacing: .09em;
+  box-shadow: 0 5px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
+}
+body.portfolio-inner-body .creativity-page .ticket-main {
+  gap: 12px;
+}
+body.portfolio-inner-body .creativity-page .ticket-kicker {
+  color: #f18b80;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+body.portfolio-inner-body .creativity-page .ticket-title {
+  font-size: clamp(18px,2.35vw,25px);
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.4);
+}
+body.portfolio-inner-body .creativity-page .ticket-stub {
+  padding-left: 18px;
+  border-left: 2px dashed rgba(255,250,241,.42);
+}
+body.portfolio-inner-body .creativity-page .ticket-serial {
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+body.portfolio-inner-body .creativity-page .ticket-cta {
+  color: #ffb2a8;
+  font: 800 12px/1.35 var(--mono);
+  letter-spacing: .015em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.55);
+}
+body.portfolio-inner-body .creativity-page .movie-ticket:hover,
+body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
+  filter: brightness(1.16);
+  transform: translateY(-6px);
+}
+@media (max-width: 560px) {
+  body.portfolio-inner-body .creativity-page .movie-ticket {
+    grid-template-columns: 45px minmax(0,1fr) 112px;
+    gap: 9px;
+    min-height: 170px;
+    padding: 22px 20px;
+  }
+  body.portfolio-inner-body .creativity-page .movie-ticket::after { left: 63px; }
+  body.portfolio-inner-body .creativity-page .ticket-admit {
+    min-width: 40px;
+    min-height: 48px;
+    font-size: 8px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-title { font-size: 15px; }
+  body.portfolio-inner-body .creativity-page .ticket-cta { font-size: 9px; }
+  body.portfolio-inner-body .creativity-page .ticket-stub { padding-left: 8px; gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.portfolio-inner-body .creativity-page .reel-embed-card,
+  body.portfolio-inner-body .creativity-page .movie-ticket { transition: none; }
+}
