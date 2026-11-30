@@ -112,24 +112,80 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
 
-  // Original MP4 reels: hover to play on desktop, pause when pointer leaves.
-  // Touch devices retain native controls so each reel can be played by tapping.
-  const reelVideos = document.querySelectorAll(".creativity-page .reel-video");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  reelVideos.forEach(video => {
-    if (finePointer) {
-      video.controls = false;
-      const playOnHover = () => {
-        video.muted = true;
-        const attempt = video.play();
+  // Reel cards preview silently on desktop hover. Click/tap opens the
+  // complete video in a larger viewer with sound and native playback controls.
+  const reelCards = document.querySelectorAll(".creativity-page .reel-embed-card");
+  const reelViewer = document.getElementById("reelViewer");
+  const viewerVideo = reelViewer?.querySelector(".reel-viewer-video");
+  const viewerLabel = reelViewer?.querySelector(".reel-viewer-label");
+  const viewerClose = reelViewer?.querySelector(".reel-viewer-close");
+  let activePreview = null;
+
+  function closeReelViewer() {
+    if (!reelViewer || !viewerVideo) return;
+    viewerVideo.pause();
+    viewerVideo.removeAttribute("src");
+    viewerVideo.load();
+    reelViewer.classList.remove("is-open");
+    reelViewer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("reel-viewer-open");
+    if (activePreview) activePreview.pause();
+    activePreview = null;
+  }
+
+  reelCards.forEach(card => {
+    const preview = card.querySelector(".reel-video");
+    if (!preview) return;
+    preview.muted = true;
+    preview.controls = false;
+    preview.tabIndex = -1;
+    const openViewer = () => {
+      if (!reelViewer || !viewerVideo) return;
+      const source = preview.querySelector("source")?.src || preview.currentSrc;
+      if (!source) return;
+      activePreview = preview;
+      preview.pause();
+      viewerVideo.src = source;
+      viewerVideo.muted = false;
+      viewerVideo.volume = 1;
+      viewerVideo.controls = true;
+      viewerVideo.currentTime = 0;
+      if (viewerLabel) viewerLabel.textContent = card.querySelector(".reel-tag")?.textContent || "";
+      reelViewer.classList.add("is-open");
+      reelViewer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("reel-viewer-open");
+      const playAttempt = viewerVideo.play();
+      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {
+        viewerVideo.controls = true;
+      });
+      viewerClose?.focus();
+    };
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", "Open " + (card.querySelector(".reel-tag")?.textContent || "reel") + " with sound");
+    card.addEventListener("click", openViewer);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openViewer();
+      }
+    });
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      card.addEventListener("pointerenter", () => {
+        if (reelViewer?.classList.contains("is-open")) return;
+        preview.muted = true;
+        const attempt = preview.play();
         if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
-      };
-      const pauseOnLeave = () => video.pause();
-      video.closest(".reel-embed-card")?.addEventListener("pointerenter", playOnHover);
-      video.closest(".reel-embed-card")?.addEventListener("pointerleave", pauseOnLeave);
-    } else {
-      video.controls = true;
+      });
+      card.addEventListener("pointerleave", () => preview.pause());
     }
+  });
+  viewerClose?.addEventListener("click", closeReelViewer);
+  reelViewer?.addEventListener("click", event => {
+    if (event.target === reelViewer) closeReelViewer();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && reelViewer?.classList.contains("is-open")) closeReelViewer();
   });
 
   // Gentle reveal on scroll.
