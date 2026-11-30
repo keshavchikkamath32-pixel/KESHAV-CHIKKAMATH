@@ -3347,9 +3347,6 @@ body.portfolio-inner-body .inner-page .timeline-date {
   letter-spacing: .13em;
   line-height: 1.35;
 }
-body.portfolio-inner-body .inner-page .timeline-paper h2 strong {
-  font-weight: 800;
-}
 @media (max-width: 520px) {
   body.portfolio-inner-body .inner-page .timeline-date {
     font-size: 9px;
@@ -3359,11 +3356,3 @@ body.portfolio-inner-body .inner-page .timeline-paper h2 strong {
 }
 
 
-/* Keep the requested Background scrapbook entries unmistakably heading-weight. */
-body.portfolio-inner-body .inner-page .timeline-paper h2 strong {
-  display: inline;
-  font-family: var(--display);
-  font-weight: 900;
-  letter-spacing: -.05em;
-  -webkit-text-stroke: .35px currentColor;
-}
