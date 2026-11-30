@@ -112,8 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
 
-  // Reel previews stay silent on hover. A click/tap anywhere on a card
-  // opens the full video in a separate viewer with sound and native controls.
+  // Native controls work inside each card. The separate expand button opens
+  // the same video in the full-size viewer; desktop hover is a silent preview.
   const reelViewer = document.getElementById("reelViewer");
   const viewerVideo = reelViewer ? reelViewer.querySelector(".reel-viewer-video") : null;
   const viewerLabel = reelViewer ? reelViewer.querySelector(".reel-viewer-label") : null;
@@ -132,9 +132,10 @@ document.addEventListener("DOMContentLoaded", () => {
     activePreview = null;
   }
 
-  function openReelViewer(card) {
-    if (!reelViewer || !viewerVideo || !card) return;
-    const preview = card.querySelector(".reel-video");
+  function openReelViewer(button) {
+    if (!reelViewer || !viewerVideo || !button) return;
+    const card = button.closest(".reel-embed-card");
+    const preview = card ? card.querySelector(".reel-video") : null;
     const source = preview && preview.querySelector("source")
       ? preview.querySelector("source").getAttribute("src")
       : (preview ? preview.getAttribute("src") : "");
@@ -142,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activePreview = preview;
     if (preview) preview.pause();
-
     viewerVideo.pause();
     viewerVideo.removeAttribute("src");
     viewerVideo.src = source;
@@ -160,58 +160,48 @@ document.addEventListener("DOMContentLoaded", () => {
     reelViewer.classList.add("is-open");
     reelViewer.setAttribute("aria-hidden", "false");
     document.body.classList.add("reel-viewer-open");
-
-    // Keep play() directly inside the user's click/tap gesture so browsers
-    // allow playback with audio. The controls remain available if blocked.
     viewerVideo.load();
     const playAttempt = viewerVideo.play();
     if (playAttempt && typeof playAttempt.catch === "function") {
-      playAttempt.catch(() => {
-        viewerVideo.controls = true;
-        viewerVideo.focus();
-      });
+      playAttempt.catch(() => viewerVideo.focus());
     }
     if (viewerClose) viewerClose.focus();
   }
 
-  // Capture the click before any video/card defaults can consume it.
-  document.addEventListener("click", event => {
-    const card = event.target.closest
-      ? event.target.closest(".creativity-page .reel-embed-card")
-      : null;
-    if (!card) return;
-    event.preventDefault();
-    event.stopPropagation();
-    openReelViewer(card);
-  }, true);
-
   document.querySelectorAll(".creativity-page .reel-embed-card").forEach(card => {
     const preview = card.querySelector(".reel-video");
+    const expand = card.querySelector(".reel-expand-button");
     if (!preview) return;
-    preview.muted = true;
-    preview.defaultMuted = true;
-    preview.controls = false;
-    preview.removeAttribute("controls");
-    preview.tabIndex = -1;
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", "Open " + (card.querySelector(".reel-tag")?.textContent || "reel") + " with sound");
 
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
+    preview.muted = false;
+    preview.defaultMuted = false;
+    preview.controls = true;
+    preview.removeAttribute("muted");
+    preview.setAttribute("controls", "");
+    preview.tabIndex = 0;
+
+    if (expand) {
+      expand.addEventListener("click", event => {
         event.preventDefault();
-        openReelViewer(card);
-      }
-    });
+        event.stopPropagation();
+        openReelViewer(expand);
+      });
+    }
 
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      card.addEventListener("pointerenter", () => {
+      card.addEventListener("pointerenter", event => {
+        if (event.target.closest && event.target.closest(".reel-expand-button")) return;
         if (reelViewer && reelViewer.classList.contains("is-open")) return;
-        preview.muted = true;
-        const attempt = preview.play();
-        if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+        if (preview.paused) {
+          preview.muted = true;
+          const attempt = preview.play();
+          if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+        }
       });
-      card.addEventListener("pointerleave", () => preview.pause());
+      card.addEventListener("pointerleave", () => {
+        preview.pause();
+        preview.muted = false;
+      });
     }
   });
 
