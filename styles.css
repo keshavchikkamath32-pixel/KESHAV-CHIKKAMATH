@@ -2492,20 +2492,18 @@ body.portfolio-inner-body .creativity-page .reel-embed-card .instagram-media > a
 }
 
 
-/* Square vintage cinema ticket teaser linking to the full Instagram portfolio. */
+/* Horizontal vintage cinema ticket teaser linking to the full Instagram portfolio. */
 body.portfolio-inner-body .creativity-page .movie-ticket {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 174px;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  width: min(100%, 320px);
-  aspect-ratio: 1 / 1;
-  min-width: 0;
+  gap: 22px;
+  width: min(100%, 620px);
+  min-height: 224px;
   margin: 38px auto 0;
-  padding: 34px 30px 30px;
+  padding: 30px 34px;
   overflow: hidden;
   color: #fffaf1;
   text-align: center;
@@ -2515,7 +2513,7 @@ body.portfolio-inner-body .creativity-page .movie-ticket {
     linear-gradient(145deg, #393431 0%, #201e1c 58%, #141312 100%);
   border: 1px solid rgba(255,250,241,.42);
   border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 43%, 96% 50%, 100% 57%, 100% 100%, 0 100%, 0 57%, 4% 50%, 0 43%);
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 97% 50%, 100% 58%, 100% 100%, 0 100%, 0 58%, 3% 50%, 0 42%);
   box-shadow:
     0 5px 0 #090909,
     0 13px 25px rgba(0,0,0,.3),
@@ -2535,10 +2533,10 @@ body.portfolio-inner-body .creativity-page .movie-ticket::after {
   content: "";
   position: absolute;
   z-index: 0;
-  left: 18px;
-  right: 18px;
-  top: 50%;
-  border-top: 1px dashed rgba(255,250,241,.28);
+  top: 18px;
+  bottom: 18px;
+  left: 88px;
+  border-left: 1px dashed rgba(255,250,241,.25);
   pointer-events: none;
 }
 body.portfolio-inner-body .creativity-page .movie-ticket > span {
@@ -2564,9 +2562,9 @@ body.portfolio-inner-body .creativity-page .ticket-main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
   min-width: 0;
-  margin: auto 0;
 }
 body.portfolio-inner-body .creativity-page .ticket-kicker {
   color: #f07870;
@@ -2575,17 +2573,19 @@ body.portfolio-inner-body .creativity-page .ticket-kicker {
 }
 body.portfolio-inner-body .creativity-page .ticket-title {
   color: #fffaf1;
-  font: 700 clamp(17px, 2.2vw, 21px)/1.12 var(--display);
+  font: 700 clamp(17px, 2.2vw, 23px)/1.12 var(--display);
   letter-spacing: -.035em;
 }
 body.portfolio-inner-body .creativity-page .ticket-stub {
   align-self: stretch;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 13px;
-  border-top: 1px dashed rgba(255,250,241,.46);
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 1px dashed rgba(255,250,241,.38);
 }
 body.portfolio-inner-body .creativity-page .ticket-serial {
   color: rgba(255,250,241,.55);
@@ -2594,9 +2594,9 @@ body.portfolio-inner-body .creativity-page .ticket-serial {
 }
 body.portfolio-inner-body .creativity-page .ticket-cta {
   color: #f0b3a6;
-  font: 9px var(--mono);
+  font: 700 10px/1.35 var(--mono);
   letter-spacing: .025em;
-  white-space: nowrap;
+  white-space: normal;
 }
 body.portfolio-inner-body .creativity-page .movie-ticket:hover,
 body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
@@ -2607,11 +2607,30 @@ body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
 }
 @media (max-width: 560px) {
   body.portfolio-inner-body .creativity-page .movie-ticket {
-    width: min(100%, 290px);
-    padding: 30px 26px 26px;
+    grid-template-columns: 46px minmax(0, 1fr) 112px;
+    gap: 10px;
+    width: min(100%, 520px);
+    min-height: 166px;
+    padding: 22px 20px;
+  }
+  body.portfolio-inner-body .creativity-page .movie-ticket::after {
+    left: 64px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-admit {
+    min-width: 42px;
+    min-height: 46px;
+    padding: 5px;
+    font-size: 8px;
   }
   body.portfolio-inner-body .creativity-page .ticket-title {
-    font-size: 17px;
+    font-size: 15px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-kicker {
+    font-size: 8px;
+  }
+  body.portfolio-inner-body .creativity-page .ticket-stub {
+    gap: 10px;
+    padding-left: 8px;
   }
   body.portfolio-inner-body .creativity-page .ticket-cta {
     font-size: 8px;
