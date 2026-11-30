@@ -112,13 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
 
-  // Reel cards preview silently on desktop hover. Click/tap opens the
-  // complete video in a larger viewer with sound and native playback controls.
-  const reelCards = document.querySelectorAll(".creativity-page .reel-embed-card");
+  // Reel previews stay silent on hover. A click/tap anywhere on a card
+  // opens the full video in a separate viewer with sound and native controls.
   const reelViewer = document.getElementById("reelViewer");
-  const viewerVideo = reelViewer?.querySelector(".reel-viewer-video");
-  const viewerLabel = reelViewer?.querySelector(".reel-viewer-label");
-  const viewerClose = reelViewer?.querySelector(".reel-viewer-close");
+  const viewerVideo = reelViewer ? reelViewer.querySelector(".reel-viewer-video") : null;
+  const viewerLabel = reelViewer ? reelViewer.querySelector(".reel-viewer-label") : null;
+  const viewerClose = reelViewer ? reelViewer.querySelector(".reel-viewer-close") : null;
   let activePreview = null;
 
   function closeReelViewer() {
@@ -133,46 +132,81 @@ document.addEventListener("DOMContentLoaded", () => {
     activePreview = null;
   }
 
-  reelCards.forEach(card => {
+  function openReelViewer(card) {
+    if (!reelViewer || !viewerVideo || !card) return;
+    const preview = card.querySelector(".reel-video");
+    const source = preview && preview.querySelector("source")
+      ? preview.querySelector("source").getAttribute("src")
+      : (preview ? preview.getAttribute("src") : "");
+    if (!source) return;
+
+    activePreview = preview;
+    if (preview) preview.pause();
+
+    viewerVideo.pause();
+    viewerVideo.removeAttribute("src");
+    viewerVideo.src = source;
+    viewerVideo.muted = false;
+    viewerVideo.defaultMuted = false;
+    viewerVideo.volume = 1;
+    viewerVideo.controls = true;
+    viewerVideo.playsInline = true;
+    viewerVideo.preload = "auto";
+
+    if (viewerLabel) {
+      const tag = card.querySelector(".reel-tag");
+      viewerLabel.textContent = tag ? tag.textContent : "";
+    }
+    reelViewer.classList.add("is-open");
+    reelViewer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("reel-viewer-open");
+
+    // Keep play() directly inside the user's click/tap gesture so browsers
+    // allow playback with audio. The controls remain available if blocked.
+    viewerVideo.load();
+    const playAttempt = viewerVideo.play();
+    if (playAttempt && typeof playAttempt.catch === "function") {
+      playAttempt.catch(() => {
+        viewerVideo.controls = true;
+        viewerVideo.focus();
+      });
+    }
+    if (viewerClose) viewerClose.focus();
+  }
+
+  // Capture the click before any video/card defaults can consume it.
+  document.addEventListener("click", event => {
+    const card = event.target.closest
+      ? event.target.closest(".creativity-page .reel-embed-card")
+      : null;
+    if (!card) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openReelViewer(card);
+  }, true);
+
+  document.querySelectorAll(".creativity-page .reel-embed-card").forEach(card => {
     const preview = card.querySelector(".reel-video");
     if (!preview) return;
     preview.muted = true;
+    preview.defaultMuted = true;
     preview.controls = false;
+    preview.removeAttribute("controls");
     preview.tabIndex = -1;
-    const openViewer = () => {
-      if (!reelViewer || !viewerVideo) return;
-      const source = preview.querySelector("source")?.src || preview.currentSrc;
-      if (!source) return;
-      activePreview = preview;
-      preview.pause();
-      viewerVideo.src = source;
-      viewerVideo.muted = false;
-      viewerVideo.volume = 1;
-      viewerVideo.controls = true;
-      viewerVideo.currentTime = 0;
-      if (viewerLabel) viewerLabel.textContent = card.querySelector(".reel-tag")?.textContent || "";
-      reelViewer.classList.add("is-open");
-      reelViewer.setAttribute("aria-hidden", "false");
-      document.body.classList.add("reel-viewer-open");
-      const playAttempt = viewerVideo.play();
-      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {
-        viewerVideo.controls = true;
-      });
-      viewerClose?.focus();
-    };
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-label", "Open " + (card.querySelector(".reel-tag")?.textContent || "reel") + " with sound");
-    card.addEventListener("click", openViewer);
+
     card.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openViewer();
+        openReelViewer(card);
       }
     });
+
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       card.addEventListener("pointerenter", () => {
-        if (reelViewer?.classList.contains("is-open")) return;
+        if (reelViewer && reelViewer.classList.contains("is-open")) return;
         preview.muted = true;
         const attempt = preview.play();
         if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
@@ -180,12 +214,17 @@ document.addEventListener("DOMContentLoaded", () => {
       card.addEventListener("pointerleave", () => preview.pause());
     }
   });
-  viewerClose?.addEventListener("click", closeReelViewer);
-  reelViewer?.addEventListener("click", event => {
-    if (event.target === reelViewer) closeReelViewer();
-  });
+
+  if (viewerClose) viewerClose.addEventListener("click", closeReelViewer);
+  if (reelViewer) {
+    reelViewer.addEventListener("click", event => {
+      if (event.target === reelViewer) closeReelViewer();
+    });
+  }
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && reelViewer?.classList.contains("is-open")) closeReelViewer();
+    if (event.key === "Escape" && reelViewer && reelViewer.classList.contains("is-open")) {
+      closeReelViewer();
+    }
   });
 
   // Gentle reveal on scroll.
