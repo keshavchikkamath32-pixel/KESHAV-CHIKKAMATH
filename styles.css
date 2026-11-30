@@ -3395,3 +3395,109 @@ body.portfolio-inner-body .creativity-page .page-scroll-cue:focus-visible {
     animation: none;
   }
 }
+
+
+/* Maker's note: make the file and its opened view feel like real portfolio documents. */
+body.portfolio-inner-body .work-page .maker-note-file {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  margin: 18px 0 15px;
+  text-align: left;
+  color: #282522;
+  background: linear-gradient(135deg, #fffdf8, #eee8dd);
+  border: 1px solid rgba(48,40,32,.18);
+  border-radius: 8px;
+  box-shadow: 0 3px 9px rgba(36,29,22,.08), inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body.portfolio-inner-body .work-page .maker-note-file:hover,
+body.portfolio-inner-body .work-page .maker-note-file:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(36,29,22,.13), inset 0 1px 0 #fff;
+  outline: none;
+}
+body.portfolio-inner-body .work-page .maker-file-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 48px;
+  color: #fffaf1;
+  background: #a93232;
+  border-radius: 4px;
+  font: 800 10px var(--mono);
+  box-shadow: 2px 2px 0 rgba(80,20,20,.2);
+}
+body.portfolio-inner-body .work-page .maker-file-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  font: 700 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+body.portfolio-inner-body .work-page .maker-file-name small {
+  color: #82796e;
+  font: 10px var(--mono);
+}
+body.portfolio-inner-body .work-page .maker-file-arrow {
+  color: #a93232;
+  font-size: 17px;
+}
+body.portfolio-inner-body .work-page .maker-document {
+  margin-top: 18px;
+  padding: 25px 24px 18px;
+  color: #282522;
+  background: linear-gradient(155deg, #fffdf8 0%, #f4eee3 100%);
+  border: 1px solid rgba(67,53,38,.16);
+  box-shadow: 0 5px 16px rgba(37,29,20,.12), inset 0 1px 0 #fff;
+}
+body.portfolio-inner-body .work-page .maker-document-top,
+body.portfolio-inner-body .work-page .maker-document-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #8b302d;
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+body.portfolio-inner-body .work-page .maker-document-rule {
+  height: 2px;
+  margin: 12px 0 22px;
+  background: linear-gradient(90deg, #a93232 0 25%, rgba(169,50,50,.14) 25% 100%);
+}
+body.portfolio-inner-body .work-page .maker-document-kicker {
+  margin: 0 0 10px;
+  color: #9a3934;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+body.portfolio-inner-body .work-page .maker-document h3 {
+  margin: 0 0 14px;
+  color: #282522;
+  font: 800 clamp(22px, 2.3vw, 29px)/1.02 var(--display);
+  letter-spacing: -.045em;
+}
+body.portfolio-inner-body .work-page .maker-document p:not(.maker-document-kicker) {
+  color: #514a43;
+  font: 13px/1.7 var(--body);
+}
+body.portfolio-inner-body .work-page .maker-document .maker-document-signoff {
+  margin-top: 18px;
+  color: #a93232;
+  font: 700 14px var(--display);
+}
+body.portfolio-inner-body .work-page .maker-document-footer {
+  justify-content: flex-start;
+  margin-top: 23px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(67,53,38,.2);
+  color: #82796e;
+  font-size: 8px;
+}
+@media (max-width: 520px) {
+  body.portfolio-inner-body .work-page .maker-document { padding: 19px 16px 14px; }
+}
