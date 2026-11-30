@@ -112,120 +112,52 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
 
-  // Native controls work inside each card. The separate expand button opens
-  // the same video in the full-size viewer; desktop hover is a silent preview.
-  const reelViewer = document.getElementById("reelViewer");
-  const viewerVideo = reelViewer ? reelViewer.querySelector(".reel-viewer-video") : null;
-  const viewerLabel = reelViewer ? reelViewer.querySelector(".reel-viewer-label") : null;
-  const viewerClose = reelViewer ? reelViewer.querySelector(".reel-viewer-close") : null;
-  let activePreview = null;
-
-  function closeReelViewer() {
-    if (!reelViewer || !viewerVideo) return;
-    viewerVideo.pause();
-    viewerVideo.removeAttribute("src");
-    viewerVideo.load();
-    reelViewer.classList.remove("is-open");
-    reelViewer.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("reel-viewer-open");
-    if (activePreview) activePreview.pause();
-    activePreview = null;
-  }
-
-  function openReelViewer(button) {
-    if (!reelViewer || !viewerVideo || !button) return;
-    const card = button.closest(".reel-embed-card");
-    const preview = card ? card.querySelector(".reel-video") : null;
-    const source = preview && preview.querySelector("source")
-      ? preview.querySelector("source").getAttribute("src")
-      : (preview ? preview.getAttribute("src") : "");
-    if (!source) return;
-
-    activePreview = preview;
-    if (preview) preview.pause();
-    viewerVideo.pause();
-    viewerVideo.removeAttribute("src");
-    viewerVideo.src = source;
-    viewerVideo.muted = false;
-    viewerVideo.defaultMuted = false;
-    viewerVideo.volume = 1;
-    viewerVideo.controls = true;
-    viewerVideo.playsInline = true;
-    viewerVideo.preload = "auto";
-
-    if (viewerLabel) {
-      const tag = card.querySelector(".reel-tag");
-      viewerLabel.textContent = tag ? tag.textContent : "";
-    }
-    reelViewer.classList.add("is-open");
-    reelViewer.setAttribute("aria-hidden", "false");
-    document.body.classList.add("reel-viewer-open");
-    viewerVideo.load();
-    const playAttempt = viewerVideo.play();
-    if (playAttempt && typeof playAttempt.catch === "function") {
-      playAttempt.catch(() => viewerVideo.focus());
-    }
-    if (viewerClose) viewerClose.focus();
-  }
-
+  // Native browser controls stay in each reel card. Desktop hover previews
+  // are silent and lift the card visually; manual playback restores sound.
   document.querySelectorAll(".creativity-page .reel-embed-card").forEach(card => {
-    const preview = card.querySelector(".reel-video");
-    const expand = card.querySelector(".reel-expand-button");
-    if (!preview) return;
+    const video = card.querySelector(".reel-video");
+    if (!video) return;
 
-    preview.muted = false;
-    preview.defaultMuted = false;
-    preview.controls = true;
-    preview.removeAttribute("muted");
-    preview.setAttribute("controls", "");
-    preview.tabIndex = 0;
+    video.controls = true;
+    video.muted = false;
+    video.defaultMuted = false;
+    video.removeAttribute("muted");
 
-    // A deliberate play interaction always restores audio, even if the
-    // pointer previously triggered a muted hover preview.
-    const enableAudioForUserPlayback = () => {
-      preview.muted = false;
-      preview.defaultMuted = false;
+    const enableAudioForPlayback = () => {
+      video.muted = false;
+      video.defaultMuted = false;
     };
-    preview.addEventListener("pointerdown", enableAudioForUserPlayback, true);
-    preview.addEventListener("keydown", event => {
-      if (event.key === " " || event.key === "Enter") enableAudioForUserPlayback();
-    }, true);
-
-    if (expand) {
-      expand.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        openReelViewer(expand);
-      });
-    }
-
+    video.addEventListener("pointerdown", enableAudioForPlayback, true);
+    video.addEventListener("play", () => {
+      // If the user starts playback, do not leave a hover-preview mute in place.
+      if (!video.dataset.hoverPreview) enableAudioForPlayback();
+    });
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      card.addEventListener("pointerenter", event => {
-        if (event.target.closest && event.target.closest(".reel-expand-button")) return;
-        if (reelViewer && reelViewer.classList.contains("is-open")) return;
-        if (preview.paused) {
-          preview.muted = true;
-          const attempt = preview.play();
-          if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
-        }
+      card.addEventListener("pointerenter", () => {
+        if (!video.paused) return;
+        video.dataset.hoverPreview = "true";
+        video.muted = true;
+        const attempt = video.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
       });
       card.addEventListener("pointerleave", () => {
-        preview.pause();
-        preview.muted = false;
+        if (video.dataset.hoverPreview === "true") {
+          video.pause();
+          delete video.dataset.hoverPreview;
+        }
+        video.muted = false;
+      });
+      video.addEventListener("play", () => {
+        if (!video.paused && video.dataset.hoverPreview !== "true") {
+          video.muted = false;
+        }
       });
     }
-  });
-
-  if (viewerClose) viewerClose.addEventListener("click", closeReelViewer);
-  if (reelViewer) {
-    reelViewer.addEventListener("click", event => {
-      if (event.target === reelViewer) closeReelViewer();
+    video.addEventListener("playing", () => {
+      // A direct user play should always be audible; the hover handler marks
+      // its own muted preview before calling play().
+      if (video.dataset.hoverPreview !== "true") video.muted = false;
     });
-  }
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && reelViewer && reelViewer.classList.contains("is-open")) {
-      closeReelViewer();
-    }
   });
 
   // Gentle reveal on scroll.
