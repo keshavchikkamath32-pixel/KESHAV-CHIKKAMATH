@@ -1570,49 +1570,7 @@
   box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 22px 35px rgba(0,0,0,.18);
 }
 
-/* Background: make the existing scrapbook timeline feel mounted in a gallery. */
-.inner-page .timeline {
-  position: relative;
-  isolation: isolate;
-  max-width: none;
-  padding: 68px max(8vw, 40px) 70px;
-  margin: 0 -5.55vw;
-  border-left: 0;
-  background:
-    radial-gradient(circle at 90% 18%, rgba(201,44,44,.2), transparent 24%),
-    linear-gradient(145deg, #242220 0%, #171615 100%);
-}
-.inner-page .timeline:before {
-  content: "";
-  position: absolute;
-  left: max(5vw, 22px);
-  top: 8%;
-  bottom: 8%;
-  border-left: 1px dashed rgba(240,120,112,.72);
-}
-.inner-page .timeline-item { z-index: 1; }
-.inner-page .timeline-item:before { border-color: #242220; }
-.inner-page .timeline-date { color: #f07870; }
-.inner-page .timeline-paper {
-  border: 1px solid rgba(255,255,255,.65);
-  box-shadow: 7px 9px 0 rgba(201,44,44,.72), 0 22px 35px rgba(0,0,0,.24);
-}
-.inner-page .closing-note {
-  position: relative;
-  overflow: hidden;
-  color: #fffaf1;
-  background:
-    radial-gradient(circle at 84% 22%, rgba(201,44,44,.2), transparent 26%),
-    linear-gradient(135deg, #302d2a, #171615);
-  border-top: 7px solid #c92c2c;
-}
-.inner-page .closing-note .eyebrow { color: #f07870; }
-.inner-page .closing-note h2 { color: #fffaf1; }
-.inner-page .closing-note h2 em { color: #f07870; }
-.inner-page .closing-note .button-link {
-  border-color: rgba(255,250,241,.65);
-  color: #fffaf1;
-}
+/* The original cream-paper scrapbook timeline styling is intentionally restored. */
 
 /* Resume: keep the printer, paper and actions untouched; enrich only the surrounding canvas. */
 .resume-page {
@@ -3359,4 +3317,15 @@ body.portfolio-inner-body .creativity-page .movie-ticket:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   body.portfolio-inner-body .creativity-page .movie-ticket { transition: none; }
+}
+
+/* Background page: keep the two-line opening title clear and prevent letter collisions. */
+body.portfolio-inner-body .journey-hero h1 {
+  line-height: .94;
+  letter-spacing: -.055em;
+  overflow: visible;
+}
+body.portfolio-inner-body .journey-hero h1 em {
+  display: inline-block;
+  white-space: nowrap;
 }
